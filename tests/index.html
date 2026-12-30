@@ -16,9 +16,12 @@
     }
 
     async function testPage(url) {
-        const loaded = new Promise(resolve => {
+        const loaded = new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error("Failed to load " + url)), 5000);
             frame.onload = () => {
-                if (frame.contentWindow.location.pathname.endsWith("/index.html")) resolve();
+                if (!frame.contentWindow.location.pathname.endsWith("/index.html")) return;
+                clearTimeout(timeout);
+                resolve();
             };
         });
         frame.src = url;
@@ -60,6 +63,11 @@
             for (const size of ["16px", "20px"]) {
                 root.style.fontSize = size;
                 check(root.scrollWidth <= root.clientWidth, width + " overflow at " + size);
+                if (!overlay) {
+                    for (const caption of doc.querySelectorAll("figcaption")) {
+                        check(caption.offsetWidth <= caption.parentElement.offsetWidth, width + " clipped " + caption.textContent + " at " + size);
+                    }
+                }
                 for (const label of doc.querySelectorAll("label")) {
                     check(label.scrollWidth <= label.clientWidth + 1, width + " label overflow " + label.title + label.textContent.trim());
                 }
@@ -103,6 +111,17 @@
         await new Promise(resolve => setTimeout(resolve, 10));
         check(doc.getElementById("any").checked && !doc.querySelector("input[type=checkbox]:checked"), "Reset controls");
         check(cards.every(card => card.element.offsetWidth > 0) && result.value.startsWith("72 "), "Reset gallery");
+        if (!overlay) {
+            doc.querySelector("summary").click();
+            check(!doc.querySelector("details").open, "Collapse header");
+            doc.querySelector("summary").click();
+            doc.getElementById("red").click();
+            doc.querySelector('a[href="#overlay"]').click();
+            check(doc.body.matches(":target") && !result.offsetWidth, "Switch into OBS mode");
+            frame.contentWindow.location.hash = "";
+            check(!doc.body.matches(":target") && result.offsetWidth, "Switch out of OBS mode");
+            check(result.value.startsWith("12 ") && doc.getElementById("red").checked, "Preserve filters across modes");
+        }
         report.textContent += "\n" + url + " passed all 224 combinations";
     }
 
