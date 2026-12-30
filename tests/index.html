@@ -16,13 +16,18 @@
     }
 
     async function testPage(url) {
-        const loaded = new Promise(resolve => frame.onload = resolve);
+        const loaded = new Promise(resolve => {
+            frame.onload = () => {
+                if (frame.contentWindow.location.pathname.endsWith("/index.html")) resolve();
+            };
+        });
         frame.src = url;
         await loaded;
         const doc = frame.contentDocument;
-        for (let i = 0; i < 200 && !doc.querySelector(".leader"); ++i) {
-            await new Promise(resolve => setTimeout(resolve, 25));
-        }
+        const overlay = url.includes("overlay");
+        check(doc.body.matches(":target") === overlay, "Overlay fragment");
+        check((getComputedStyle(doc.querySelector("footer, body > div.collapsible")).display === "none") === overlay, "Footer visibility");
+        check((getComputedStyle(doc.body).backgroundImage === "none") === overlay, "Background visibility");
         const style = doc.createElement("style");
         style.textContent = "* { transition: none !important }";
         doc.head.append(style);

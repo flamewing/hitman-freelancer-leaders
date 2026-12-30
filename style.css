@@ -446,3 +446,13 @@ details[open]>summary:after {
 .collapsible {
     display: block;
 }
+
+body:target {
+    overflow: hidden;
+    background: transparent;
+}
+
+body:target .collapsible,
+body:target .overlay {
+    display: none;
+}

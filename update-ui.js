@@ -28,3 +28,6 @@ function update() {
         }
     }
 }
+
+setup();
+window.addEventListener("hashchange", setup);
