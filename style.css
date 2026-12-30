@@ -259,8 +259,10 @@ input:checked ~ .slider::before {
     gap: .25rem;
     max-width: 36.75rem;
     margin: .4rem auto 0;
-    font: 600 1rem system-ui, sans-serif;
-    text-shadow: 0 1px 3px black;
+}
+
+.results output {
+    margin: 0;
 }
 
 .results button {
@@ -269,7 +271,7 @@ input:checked ~ .slider::before {
     border-radius: .4rem;
     color: white;
     padding: .35rem .7rem;
-    font: inherit;
+    font: 600 1rem system-ui, sans-serif;
     cursor: pointer;
 }
 
