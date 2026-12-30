@@ -15,11 +15,11 @@ body {
 }
 
 a:visited {
-    color: darkgoldenrod;
+    color: #ffce70;
 }
 
 a:link {
-    color: lightseagreen;
+    color: #6de8df;
 }
 
 a:hover {
@@ -41,9 +41,12 @@ a.custom:hover {
 }
 
 .text-center {
+    width: fit-content;
+    margin: .25rem auto 1rem;
     padding: .25em .5em;
+    border-radius: .4rem;
+    background: rgb(0 0 0 / 70%);
     text-align: center;
-    display: block;
     font-size: clamp(1rem, 3vw, 1.4rem);
 }
 
@@ -59,6 +62,10 @@ h1 {
 
 .logo-hitman:first-child {
     width: min(18.65rem, 60%);
+}
+
+a.custom:focus-visible svg {
+    outline: .2rem solid lightskyblue;
 }
 
 a.custom svg {
@@ -329,8 +336,9 @@ summary {
     cursor: pointer;
     display: block;
     text-align: right;
-    margin-right: 1em;
-    margin-top: 1em;
+    width: fit-content;
+    margin: 1em 1em 0 auto;
+    text-shadow: 0 1px 3px black;
     user-select: none;
 }
 
