@@ -71,6 +71,8 @@
             check(boxes.every(box => Math.abs(box.width - box.height) < 1), width + " square portraits");
         }
 
+        const result = doc.getElementById("matches");
+        check((result.offsetWidth === 0) === overlay, "Result count visibility");
         for (const hair of colors) {
             doc.getElementById(hair).click();
             for (let mask = 0; mask < 32; ++mask) {
@@ -79,15 +81,22 @@
                     const input = doc.getElementById(trait);
                     if (input.checked !== selected.includes(trait)) input.click();
                 }
+                let count = 0;
                 for (const { element, name, hair: color, codes } of cards) {
                     const expected = (hair === "any" || hair === color) &&
                         selected.every(trait => codes.includes(trait[0].toUpperCase()));
+                    if (expected) ++count;
                     const visible = element.getBoundingClientRect().width > 0;
                     check(visible === expected && element.inert !== expected, [name, hair, ...selected].join(" "));
                 }
+                check(count ? parseInt(result.value, 10) === count : result.value === "No matching leaders", "Result count");
             }
         }
         check(doc.querySelector(".justified-grid-gallery").offsetHeight === 0, "Empty gallery collapsed");
+        doc.querySelector('button[type="reset"]').click();
+        await new Promise(resolve => setTimeout(resolve, 10));
+        check(doc.getElementById("any").checked && !doc.querySelector("input[type=checkbox]:checked"), "Reset controls");
+        check(cards.every(card => card.element.offsetWidth > 0) && result.value.startsWith("72 "), "Reset gallery");
         report.textContent += "\n" + url + " passed all 224 combinations";
     }
 

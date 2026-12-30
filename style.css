@@ -248,6 +248,33 @@ input:checked ~ .slider::before {
     }
 }
 
+.results {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem;
+    max-width: 36.75rem;
+    margin: .4rem auto 0;
+    font: 600 1rem system-ui, sans-serif;
+    text-shadow: 0 1px 3px black;
+}
+
+.results button {
+    background: var(--panel);
+    border: 1px solid currentColor;
+    border-radius: .4rem;
+    color: white;
+    padding: .35rem .7rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.results button:hover,
+.results button:focus-visible {
+    color: lightskyblue;
+}
+
 .justified-grid-gallery {
     display: flex;
     flex-wrap: wrap;
@@ -324,6 +351,7 @@ body:target {
 
 body:target header,
 body:target footer,
+body:target .results,
 body:target .overlay {
     display: none;
 }
