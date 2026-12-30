@@ -4,6 +4,7 @@
 <head>
     <title>Hitman: World of Assassination Freelancer Leaders</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="favicon.svg">
     <link rel="stylesheet" type="text/css" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,15 +17,14 @@
     <details class="collapsible" open="true" id="header">
         <summary></summary>
         <a href="https://github.com/flamewing/hitman-freelancer-leaders" class="custom" title="GitHub Link">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="64" height="64" fill="currentColor"
-                style="position: absolute; left: 1em; top: 1em; user-select:none;">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="64" height="64" fill="currentColor">
                 <path
                     d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z">
                 </path>
             </svg></a>
         <div class="content-row">
             <img src="images/hitman.svg" class="logo-hitman" title="Hitman Logo" height="50">
-            <img src="images/freelancer.svg" class="logo-hitman" title="Freelancer Logo" height="100em">
+            <img src="images/freelancer.svg" class="logo-hitman" title="Freelancer Logo" height="100">
             <div class="logo-centered">LEADER FINDER</div>
         </div>
         <div class="text-center">
@@ -35,90 +35,72 @@
 
     <main>
         <form id="filters">
-            <div class="content-row toggle-row">
-                <div class="container">
-                    <div class="container toggle-container">
-                        <img class="icon" src="images/earrings.svg" title="earrings" width="50" height="50">
-                        <label class="switch">
-                            <input type="checkbox" id="earrings">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div class="container toggle-container">
-                        <img class="icon" src="images/glasses.svg" title="glasses" width="50" height="50">
-                        <label class="switch">
-                            <input type="checkbox" id="glasses">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div class="container toggle-container">
-                        <img class="icon" src="images/hat.svg" title="hat" width="50" height="50">
-                        <label class="switch">
-                            <input type="checkbox" id="hat">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div class="container toggle-container">
-                        <img class="icon" src="images/necklace.svg" title="necklace" width="50" height="50">
-                        <label class="switch">
-                            <input type="checkbox" id="necklace">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div class="container toggle-container">
-                        <img class="icon" src="images/tattoo.svg" title="tattoo" width="50" height="50">
-                        <label class="switch">
-                            <input type="checkbox" id="tattoo">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="content-row toggle-row2">
-                <div class="container">
-                    <div class="wrapper">
-                        <div class="toggle_radio">
-                            <input type="radio" checked class="toggle_option" id="any" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="black" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="blonde" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="brown" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="gray" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="red" name="toggle_option">
-                            <input type="radio" class="toggle_option" id="bald" name="toggle_option">
-                            <label for="any" class="label"><span>
-                                    <img class="hair-icon" src="images/hair.svg" width="50" height="50">
-                                    <span class="label_plain">Any</span>
-                                </span></label>
-                            <label for="black" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-black.svg" width="50" height="50">
-                                    <span class="label_plain">Black</span>
-                                </span></label>
-                            <label for="blonde" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-blonde.svg" width="50" height="50">
-                                    <span class="label_plain">Blonde</span>
-                                </span></label>
-                            <label for="brown" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-brown.svg" width="50" height="50">
-                                    <span class="label_plain">Brown</span>
-                                </span></label>
-                            <label for="gray" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-gray.svg" width="50" height="50">
-                                    <span class="label_plain">Gray</span>
-                                </span></label>
-                            <label for="red" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-red.svg" width="50" height="50">
-                                    <span class="label_plain">Red</span>
-                                </span></label>
-                            <label for="bald" class="label"><span>
-                                    <img class="hair-icon" src="images/hair-bald.svg" idth="50" height="50">
-                                    <span class="label_plain">Bald</span>
-                                </span></label>
-                            <div class="toggle_option_slider">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <fieldset class="accessories">
+                <legend>Accessories</legend>
+                <label title="Glasses">
+                    <input type="checkbox" id="glasses">
+                    <img src="images/glasses.svg" alt="Glasses">
+                    <span class="slider"></span>
+                </label>
+                <label title="Earrings">
+                    <input type="checkbox" id="earrings">
+                    <img src="images/earrings.svg" alt="Earrings">
+                    <span class="slider"></span>
+                </label>
+                <label title="Necklace">
+                    <input type="checkbox" id="necklace">
+                    <img src="images/necklace.svg" alt="Necklace">
+                    <span class="slider"></span>
+                </label>
+                <label title="Hat">
+                    <input type="checkbox" id="hat">
+                    <img src="images/hat.svg" alt="Hat">
+                    <span class="slider"></span>
+                </label>
+                <label title="Tattoo">
+                    <input type="checkbox" id="tattoo">
+                    <img src="images/tattoo.svg" alt="Tattoo">
+                    <span class="slider"></span>
+                </label>
+            </fieldset>
+            <fieldset class="hair">
+                <legend>Hair</legend>
+                <label>
+                    <input type="radio" name="hair" id="any" checked>
+                    <img src="images/hair.svg" alt="">
+                    Any
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="black">
+                    <img src="images/hair-black.svg" alt="">
+                    Black
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="blonde">
+                    <img src="images/hair-blonde.svg" alt="">
+                    Blonde
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="brown">
+                    <img src="images/hair-brown.svg" alt="">
+                    Brown
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="gray">
+                    <img src="images/hair-gray.svg" alt="">
+                    Gray
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="red">
+                    <img src="images/hair-red.svg" alt="">
+                    Red
+                </label>
+                <label>
+                    <input type="radio" name="hair" id="bald">
+                    <img src="images/hair-bald.svg" alt="">
+                    Bald
+                </label>
+            </fieldset>
         </form>
         <div class="container2">
             <div class="wrapper">
