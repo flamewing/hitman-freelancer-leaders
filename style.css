@@ -1,5 +1,6 @@
-html {
-    font-size: 100%;
+:root {
+    --panel: #222;
+    --duration: .4s;
 }
 
 body {
@@ -39,39 +40,23 @@ a.custom:hover {
     color: lightskyblue;
 }
 
-.iceland-regular {
-    font-family: "Iceland", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-}
-
-.wrapper {
-    margin: 0;
-}
-
-.content-row {
-    margin: auto;
-    display: block;
-}
-
 .container2 {
     padding: .25em 1em 1em;
 }
 
 .text-center {
-    position: relative;
-    padding: .25em 0em;
+    padding: .25em .5em;
     text-align: center;
     display: block;
     font-size: clamp(1rem, 3vw, 1.4rem);
 }
 
-.logo-centered {
+h1 {
+    margin: 0;
     font-family: "Iceland", sans-serif;
     font-weight: 500;
     font-size: min(5rem, 7vw);
     text-align: center;
-    vertical-align: middle;
     letter-spacing: .35em;
     text-shadow: .025em .075em .025em black;
 }
@@ -138,8 +123,9 @@ label input {
 }
 
 label:has(:focus-visible) {
-    outline: .18rem solid lightskyblue;
-    outline-offset: -.35rem;
+    outline: .2rem solid lightskyblue;
+    outline-offset: -.3rem;
+    z-index: 1;
 }
 
 .accessories {
@@ -169,7 +155,7 @@ label:has(:focus-visible) {
     padding: .275em;
     border-radius: 2em;
     background: #ccc;
-    transition: background-color .4s;
+    transition: background-color var(--duration);
 }
 
 .slider::before {
@@ -178,7 +164,7 @@ label:has(:focus-visible) {
     height: 1.85em;
     border-radius: 50%;
     background: white;
-    transition: transform .4s;
+    transition: transform var(--duration);
 }
 
 input:checked ~ .slider {
@@ -198,7 +184,7 @@ input:checked ~ .slider::before {
     .accessories label {
         flex-direction: column;
         padding-block: .4em;
-        background: #222;
+        background: var(--panel);
     }
 }
 
@@ -206,7 +192,7 @@ input:checked ~ .slider::before {
     position: relative;
     max-width: 36.75rem;
     margin-top: .3rem;
-    background: #222;
+    background: var(--panel);
     border-radius: .7rem;
 }
 
@@ -233,7 +219,7 @@ input:checked ~ .slider::before {
     border-radius: .7rem;
     pointer-events: none;
     transform: translateX(calc(var(--choice, 0) * 100%));
-    transition: transform .4s;
+    transition: transform var(--duration);
 }
 
 .hair:has(#black:checked) { --choice: 1; }
@@ -280,7 +266,7 @@ input:checked ~ .slider::before {
     aspect-ratio: 1;
     padding: .15rem;
     overflow: hidden;
-    transition: width .4s, padding .4s, opacity .4s;
+    transition: width var(--duration), padding var(--duration), opacity var(--duration);
 }
 
 @media (max-width: 45em) {
@@ -308,11 +294,7 @@ input:checked ~ .slider::before {
     position: absolute;
     bottom: .35rem;
     background: rgba(0, 0, 0, 0.5);
-    /* Black see-through */
-    font: 150% "Source Sans Pro";
-    font-weight: bolder;
-    opacity: 1;
-    color: white;
+    font: bold clamp(1rem, 3.5vw, 1.5rem) system-ui, sans-serif;
     padding: .15em .5em;
     text-align: center;
     border-radius: 1em;
@@ -327,16 +309,12 @@ summary {
     user-select: none;
 }
 
-summary:after {
+summary::after {
     content: 'Expand ▼';
 }
 
-details[open]>summary:after {
+details[open] > summary::after {
     content: 'Collapse ▲';
-}
-
-.collapsible {
-    display: block;
 }
 
 body:target {
@@ -344,7 +322,14 @@ body:target {
     background: transparent;
 }
 
-body:target .collapsible,
+body:target header,
+body:target footer,
 body:target .overlay {
     display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration: 0s;
+    }
 }

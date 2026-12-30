@@ -26,8 +26,12 @@
         const doc = frame.contentDocument;
         const overlay = url.includes("overlay");
         check(doc.body.matches(":target") === overlay, "Overlay fragment");
-        check((getComputedStyle(doc.querySelector("footer, body > div.collapsible")).display === "none") === overlay, "Footer visibility");
+        check((getComputedStyle(doc.querySelector("footer")).display === "none") === overlay, "Footer visibility");
         check((getComputedStyle(doc.body).backgroundImage === "none") === overlay, "Background visibility");
+        for (const input of doc.querySelectorAll("input")) {
+            input.focus({ preventScroll: true });
+            check(doc.activeElement === input && input.labels.length === 1, input.id + " focus and label");
+        }
         const style = doc.createElement("style");
         style.textContent = "* { transition: none !important }";
         doc.head.append(style);
@@ -44,7 +48,11 @@
             check(image.naturalWidth === 500 && image.naturalHeight === 500, name + " dimensions");
         }));
 
-        for (const [width, height, columns] of [[320, 568, 2], [390, 844, 2], [430, 932, 2], [480, 640, 2], [540, 960, 2], [600, 800, 2], [768, 1024, 4], [800, 600, 4], [1080, 1920, 4], [1280, 720, 4], [1920, 1080, 4]]) {
+        const sizes = [
+            [320, 568, 2], [390, 844, 2], [430, 932, 2], [480, 640, 2], [540, 960, 2], [600, 800, 2],
+            [768, 1024, 4], [800, 600, 4], [1080, 1920, 4], [1280, 720, 4], [1920, 1080, 4]
+        ];
+        for (const [width, height, columns] of sizes) {
             frame.width = width;
             frame.height = height;
             const root = doc.documentElement;

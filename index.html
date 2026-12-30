@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
@@ -14,24 +14,26 @@
 </head>
 
 <body id="overlay">
-    <details class="collapsible" open="true" id="header">
-        <summary></summary>
-        <a href="https://github.com/flamewing/hitman-freelancer-leaders" class="custom" title="GitHub Link">
-            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="64" height="64" fill="currentColor">
-                <path
-                    d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z">
-                </path>
-            </svg></a>
-        <div class="content-row">
-            <img src="images/hitman.svg" class="logo-hitman" title="Hitman Logo" height="50">
-            <img src="images/freelancer.svg" class="logo-hitman" title="Freelancer Logo" height="100">
-            <div class="logo-centered">LEADER FINDER</div>
-        </div>
-        <div class="text-center">
-            If you want to have this on stream, here is an <a href="#overlay">overlay version</a> for OBS.
-        </div>
-        <br />
-    </details>
+    <header>
+        <details open>
+            <summary aria-label="Leader finder header"></summary>
+            <a href="https://github.com/flamewing/hitman-freelancer-leaders" class="custom" aria-label="View source on GitHub">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="64" height="64" fill="currentColor">
+                    <path
+                        d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z">
+                    </path>
+                </svg></a>
+            <div class="branding">
+                <img src="images/hitman.svg" class="logo-hitman" alt="Hitman" height="50">
+                <img src="images/freelancer.svg" class="logo-hitman" alt="Freelancer" height="100">
+                <h1>LEADER FINDER</h1>
+            </div>
+            <div class="text-center">
+                If you want to have this on stream, here is an <a href="#overlay">overlay version</a> for OBS.
+            </div>
+            <br />
+        </details>
+    </header>
 
     <main>
         <form id="filters">
@@ -107,367 +109,367 @@
                 <section class="justified-grid-gallery">
                     <div class="leader" title="Patricia" data-name="Patricia" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGN_Patricia.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGN_Patricia.png">
                         <div class="overlay">Patricia</div>
                     </div>
                     <div class="leader" title="Bradley" data-name="Bradley" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGN_Bradley.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGN_Bradley.png">
                         <div class="overlay">Bradley</div>
                     </div>
                     <div class="leader" title="Cathy" data-name="Cathy" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGN_Cathy.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGN_Cathy.png">
                         <div class="overlay">Cathy</div>
                     </div>
                     <div class="leader" title="Anders" data-name="Anders" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGN_Anders.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGN_Anders.png">
                         <div class="overlay">Anders</div>
                     </div>
                     <div class="leader" title="Bianca" data-name="Bianca" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGN_Bianca.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGN_Bianca.png">
                         <div class="overlay">Bianca</div>
                     </div>
                     <div class="leader" title="Keenan" data-name="Keenan" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGN_Keenan.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGN_Keenan.png">
                         <div class="overlay">Keenan</div>
                     </div>
                     <div class="leader" title="Deri" data-name="Deri" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="false" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGN_Deri.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGN_Deri.png">
                         <div class="overlay">Deri</div>
                     </div>
                     <div class="leader" title="Riko" data-name="Riko" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="false" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGN_Riko.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGN_Riko.png">
                         <div class="overlay">Riko</div>
                     </div>
                     <div class="leader" title="Yvonne" data-name="Yvonne" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGN_Yvonne.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGN_Yvonne.png">
                         <div class="overlay">Yvonne</div>
                     </div>
                     <div class="leader" title="Hugo" data-name="Hugo" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="false" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGN_Hugo.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGN_Hugo.png">
                         <div class="overlay">Hugo</div>
                     </div>
                     <div class="leader" title="Gloria" data-name="Gloria" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGN_Gloria.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGN_Gloria.png">
                         <div class="overlay">Gloria</div>
                     </div>
                     <div class="leader" title="Ronnie" data-name="Ronnie" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="false" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGN_Ronnie.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGN_Ronnie.png">
                         <div class="overlay">Ronnie</div>
                     </div>
 
                     <div class="leader" title="Helen" data-name="Helen" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EHN_Helen.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EHN_Helen.png">
                         <div class="overlay">Helen</div>
                     </div>
                     <div class="leader" title="Paul" data-name="Paul" data-earrings="true" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="false" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EHN_Paul.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EHN_Paul.png">
                         <div class="overlay">Paul</div>
                     </div>
                     <div class="leader" title="Tuesday" data-name="Tuesday" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EHN_Tuesday.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EHN_Tuesday.png">
                         <div class="overlay">Tuesday</div>
                     </div>
                     <div class="leader" title="Roland" data-name="Roland" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EHN_Roland.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EHN_Roland.png">
                         <div class="overlay">Roland</div>
                     </div>
                     <div class="leader" title="Cora" data-name="Cora" data-earrings="true" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="false" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EHN_Cora.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EHN_Cora.png">
                         <div class="overlay">Cora</div>
                     </div>
                     <div class="leader" title="Hiram" data-name="Hiram" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EHN_Hiram.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EHN_Hiram.png">
                         <div class="overlay">Hiram</div>
                     </div>
                     <div class="leader" title="Tomoko" data-name="Tomoko" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EHN_Tomoko.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EHN_Tomoko.png">
                         <div class="overlay">Tomoko</div>
                     </div>
                     <div class="leader" title="Arun" data-name="Arun" data-earrings="true" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="false" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EHN_Arun.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EHN_Arun.png">
                         <div class="overlay">Arun</div>
                     </div>
                     <div class="leader" title="Sloan" data-name="Sloan" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EHN_Sloan.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EHN_Sloan.png">
                         <div class="overlay">Sloan</div>
                     </div>
                     <div class="leader" title="Mitchell" data-name="Mitchell" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EHN_Mitchell.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EHN_Mitchell.png">
                         <div class="overlay">Mitchell</div>
                     </div>
                     <div class="leader" title="Rochelle" data-name="Rochelle" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EHN_Rochelle.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EHN_Rochelle.png">
                         <div class="overlay">Rochelle</div>
                     </div>
                     <div class="leader" title="Charles" data-name="Charles" data-earrings="true" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="false" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EHN_Charles.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EHN_Charles.png">
                         <div class="overlay">Charles</div>
                     </div>
 
                     <div class="leader" title="Fiona" data-name="Fiona" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_GHT_Fiona.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_GHT_Fiona.png">
                         <div class="overlay">Fiona</div>
                     </div>
                     <div class="leader" title="Steven" data-name="Steven" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_GHT_Steven.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_GHT_Steven.png">
                         <div class="overlay">Steven</div>
                     </div>
                     <div class="leader" title="Sophie" data-name="Sophie" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_GHT_Sophie.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_GHT_Sophie.png">
                         <div class="overlay">Sophie</div>
                     </div>
                     <div class="leader" title="Curtis" data-name="Curtis" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_GHT_Curtis.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_GHT_Curtis.png">
                         <div class="overlay">Curtis</div>
                     </div>
                     <div class="leader" title="Felicity" data-name="Felicity" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_GHT_Felicity.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_GHT_Felicity.png">
                         <div class="overlay">Felicity</div>
                     </div>
                     <div class="leader" title="Antonio" data-name="Antonio" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_GHT_Antonio.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_GHT_Antonio.png">
                         <div class="overlay">Antonio</div>
                     </div>
                     <div class="leader" title="Joyce" data-name="Joyce" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_GHT_Joyce.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_GHT_Joyce.png">
                         <div class="overlay">Joyce</div>
                     </div>
                     <div class="leader" title="Gary" data-name="Gary" data-earrings="false" data-glasses="true" data-hat="true"
                         data-necklace="false" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_GHT_Gary.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_GHT_Gary.png">
                         <div class="overlay">Gary</div>
                     </div>
                     <div class="leader" title="Kirsten" data-name="Kirsten" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_GHT_Kirsten.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_GHT_Kirsten.png">
                         <div class="overlay">Kirsten</div>
                     </div>
                     <div class="leader" title="Melvin" data-name="Melvin" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_GHT_Melvin.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_GHT_Melvin.png">
                         <div class="overlay">Melvin</div>
                     </div>
                     <div class="leader" title="Willow" data-name="Willow" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_GHT_Willow.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_GHT_Willow.png">
                         <div class="overlay">Willow</div>
                     </div>
                     <div class="leader" title="Chester" data-name="Chester" data-earrings="false" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_GHT_Chester.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_GHT_Chester.png">
                         <div class="overlay">Chester</div>
                     </div>
 
                     <div class="leader" title="Lilly" data-name="Lilly" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_HNT_Lilly.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_HNT_Lilly.png">
                         <div class="overlay">Lilly</div>
                     </div>
                     <div class="leader" title="Ibrahim" data-name="Ibrahim" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_HNT_Ibrahim.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_HNT_Ibrahim.png">
                         <div class="overlay">Ibrahim</div>
                     </div>
                     <div class="leader" title="Mimi" data-name="Mimi" data-earrings="false" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_HNT_Mimi.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_HNT_Mimi.png">
                         <div class="overlay">Mimi</div>
                     </div>
                     <div class="leader" title="Jefferson" data-name="Jefferson" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_HNT_Jefferson.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_HNT_Jefferson.png">
                         <div class="overlay">Jefferson</div>
                     </div>
                     <div class="leader" title="Tasha" data-name="Tasha" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_HNT_Tasha.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_HNT_Tasha.png">
                         <div class="overlay">Tasha</div>
                     </div>
                     <div class="leader" title="Zhao" data-name="Zhao" data-earrings="false" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_HNT_Zhao.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_HNT_Zhao.png">
                         <div class="overlay">Zhao</div>
                     </div>
                     <div class="leader" title="Mariam" data-name="Mariam" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_HNT_Mariam.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_HNT_Mariam.png">
                         <div class="overlay">Mariam</div>
                     </div>
                     <div class="leader" title="Vincent" data-name="Vincent" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_HNT_Vincent.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_HNT_Vincent.png">
                         <div class="overlay">Vincent</div>
                     </div>
                     <div class="leader" title="Siabhan" data-name="Siabhan" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_HNT_Siabhan.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_HNT_Siabhan.png">
                         <div class="overlay">Siabhan</div>
                     </div>
                     <div class="leader" title="Murray" data-name="Murray" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_HNT_Murray.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_HNT_Murray.png">
                         <div class="overlay">Murray</div>
                     </div>
                     <div class="leader" title="Alexandra" data-name="Alexandra" data-earrings="false" data-glasses="false"
                         data-hat="true" data-necklace="true" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_HNT_Alexandra.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_HNT_Alexandra.png">
                         <div class="overlay">Alexandra</div>
                     </div>
                     <div class="leader" title="Mack" data-name="Mack" data-earrings="false" data-glasses="false" data-hat="true"
                         data-necklace="true" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_HNT_Mack.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_HNT_Mack.png">
                         <div class="overlay">Mack</div>
                     </div>
 
                     <div class="leader" title="Achieng" data-name="Achieng" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGHT_Achieng.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGHT_Achieng.png">
                         <div class="overlay">Achieng</div>
                     </div>
                     <div class="leader" title="Rajat" data-name="Rajat" data-earrings="true" data-glasses="true" data-hat="true"
                         data-necklace="false" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGHT_Rajat.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGHT_Rajat.png">
                         <div class="overlay">Rajat</div>
                     </div>
                     <div class="leader" title="Antoinette" data-name="Antoinette" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGHT_Antoinette.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGHT_Antoinette.png">
                         <div class="overlay">Antoinette</div>
                     </div>
                     <div class="leader" title="Howard" data-name="Howard" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGHT_Howard.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGHT_Howard.png">
                         <div class="overlay">Howard</div>
                     </div>
                     <div class="leader" title="Dara" data-name="Dara" data-earrings="true" data-glasses="true" data-hat="true"
                         data-necklace="false" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGHT_Dara.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGHT_Dara.png">
                         <div class="overlay">Dara</div>
                     </div>
                     <div class="leader" title="Rodrigo" data-name="Rodrigo" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGHT_Rodrigo.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGHT_Rodrigo.png">
                         <div class="overlay">Rodrigo</div>
                     </div>
                     <div class="leader" title="Lisa" data-name="Lisa" data-earrings="true" data-glasses="true" data-hat="true"
                         data-necklace="false" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGHT_Lisa.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGHT_Lisa.png">
                         <div class="overlay">Lisa</div>
                     </div>
                     <div class="leader" title="Malcolm" data-name="Malcolm" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGHT_Malcolm.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGHT_Malcolm.png">
                         <div class="overlay">Malcolm</div>
                     </div>
                     <div class="leader" title="Angel" data-name="Angel" data-earrings="true" data-glasses="true" data-hat="true"
                         data-necklace="false" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGHT_Angel.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGHT_Angel.png">
                         <div class="overlay">Angel</div>
                     </div>
                     <div class="leader" title="Gonzales" data-name="Gonzales" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGHT_Gonzales.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGHT_Gonzales.png">
                         <div class="overlay">Gonzales</div>
                     </div>
                     <div class="leader" title="Gabrielle" data-name="Gabrielle" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGHT_Gabrielle.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGHT_Gabrielle.png">
                         <div class="overlay">Gabrielle</div>
                     </div>
                     <div class="leader" title="Nathaniel" data-name="Nathaniel" data-earrings="true" data-glasses="true"
                         data-hat="true" data-necklace="false" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGHT_Nathaniel.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGHT_Nathaniel.png">
                         <div class="overlay">Nathaniel</div>
                     </div>
 
                     <div class="leader" title="Navaeh" data-name="Navaeh" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGNT_Navaeh.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGNT_Navaeh.png">
                         <div class="overlay">Navaeh</div>
                     </div>
                     <div class="leader" title="Sidney" data-name="Sidney" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="black">
-                        <img class="leader-img" src="images/leader-BLACK_EGNT_Sidney.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLACK_EGNT_Sidney.png">
                         <div class="overlay">Sidney</div>
                     </div>
                     <div class="leader" title="Netta" data-name="Netta" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGNT_Netta.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGNT_Netta.png">
                         <div class="overlay">Netta</div>
                     </div>
                     <div class="leader" title="Wendell" data-name="Wendell" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="blonde">
-                        <img class="leader-img" src="images/leader-BLONDE_EGNT_Wendell.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BLONDE_EGNT_Wendell.png">
                         <div class="overlay">Wendell</div>
                     </div>
                     <div class="leader" title="Kyra" data-name="Kyra" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGNT_Kyra.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGNT_Kyra.png">
                         <div class="overlay">Kyra</div>
                     </div>
                     <div class="leader" title="Alfred" data-name="Alfred" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="brown">
-                        <img class="leader-img" src="images/leader-BROWN_EGNT_Alfred.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BROWN_EGNT_Alfred.png">
                         <div class="overlay">Alfred</div>
                     </div>
                     <div class="leader" title="Petunia" data-name="Petunia" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGNT_Petunia.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGNT_Petunia.png">
                         <div class="overlay">Petunia</div>
                     </div>
                     <div class="leader" title="Manny" data-name="Manny" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="gray">
-                        <img class="leader-img" src="images/leader-GREY_EGNT_Manny.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-GREY_EGNT_Manny.png">
                         <div class="overlay">Manny</div>
                     </div>
                     <div class="leader" title="Stephanie" data-name="Stephanie" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGNT_Stephanie.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGNT_Stephanie.png">
                         <div class="overlay">Stephanie</div>
                     </div>
                     <div class="leader" title="Morales" data-name="Morales" data-earrings="true" data-glasses="true"
                         data-hat="false" data-necklace="true" data-tattoo="true" data-hair="bald">
-                        <img class="leader-img" src="images/leader-BALD_EGNT_Morales.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-BALD_EGNT_Morales.png">
                         <div class="overlay">Morales</div>
                     </div>
                     <div class="leader" title="Ruby" data-name="Ruby" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGNT_Ruby.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGNT_Ruby.png">
                         <div class="overlay">Ruby</div>
                     </div>
                     <div class="leader" title="Eoin" data-name="Eoin" data-earrings="true" data-glasses="true" data-hat="false"
                         data-necklace="true" data-tattoo="true" data-hair="red">
-                        <img class="leader-img" src="images/leader-RED_EGNT_Eoin.png">
+                        <img class="leader-img" alt="" width="500" height="500" src="images/leader-RED_EGNT_Eoin.png">
                         <div class="overlay">Eoin</div>
                     </div>
                 </section>
@@ -475,7 +477,7 @@
         </div>
     </main>
 
-    <div class="collapsible">
+    <footer>
         <div class="text-center">
             This website neither collects nor stores any data, personal or otherwise.
             <br />
@@ -486,7 +488,7 @@
             <a target="_blank" href="https://icons8.com/icon/GrWMGWb0ByRZ/logo-hitman">Hitman logo</a> icon by <a
                 target="_blank" href="https://icons8.com">Icons8</a>
         </div>
-    </div>
+    </footer>
 </body>
 
 </html>
