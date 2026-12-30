@@ -15,6 +15,31 @@
         if (!condition) throw new Error(message);
     }
 
+    function testTraitKeys(doc) {
+        function keydown(input, key, options = {}) {
+            const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...options });
+            input.dispatchEvent(event);
+            return event.defaultPrevented;
+        }
+
+        const result = doc.getElementById("matches");
+        for (const trait of traits) {
+            const input = doc.getElementById(trait);
+            input.focus({ preventScroll: true });
+            check(keydown(input, "Enter") && input.checked, trait + " Enter on");
+            check(!result.value.startsWith("72 "), trait + " filtered results");
+            check(keydown(input, "Enter", { repeat: true }) && input.checked, trait + " held Enter");
+            check(keydown(input, "Enter") && !input.checked, trait + " Enter off");
+            for (const key of ["ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft"]) {
+                check(keydown(input, key) && input.checked === (key === "ArrowRight"), trait + " " + key);
+            }
+            check(result.value.startsWith("72 ") && doc.activeElement === input, trait + " reset and focus");
+            check(!keydown(input, " "), "Leave Space to the browser");
+            check(!keydown(input, "ArrowRight", { altKey: true }), "Preserve browser shortcuts");
+        }
+        check(!keydown(doc.getElementById("any"), "ArrowRight"), "Preserve radio navigation");
+    }
+
     async function testPage(url) {
         const loaded = new Promise((resolve, reject) => {
             const timeout = setTimeout(() => reject(new Error("Failed to load " + url)), 5000);
@@ -82,6 +107,7 @@
 
         const result = doc.getElementById("matches");
         check((result.offsetWidth === 0) === overlay, "Result count visibility");
+        testTraitKeys(doc);
         for (const hair of colors) {
             doc.getElementById(hair).click();
             for (let mask = 0; mask < 32; ++mask) {
