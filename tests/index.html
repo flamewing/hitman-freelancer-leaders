@@ -38,7 +38,7 @@
 
         const cards = [...doc.querySelectorAll(".leader")].map(element => {
             const image = element.querySelector("img");
-            const [, hair, codes, name] = image.src.match(/leader-([A-Z]+)_([EGHNT]+)_(\w+)\.png$/);
+            const [, hair, codes, name] = image.src.match(/leader-([A-Z]+)_([EGHNT]+)_(\w+)\.webp$/);
             check(element.textContent.trim() === name, name + " caption");
             return { element, image, name, hair: hair.toLowerCase().replace("grey", "gray"), codes };
         });
