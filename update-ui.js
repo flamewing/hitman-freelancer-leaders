@@ -8,15 +8,18 @@ function update() {
 
     let count = 0;
     for (const leader of leaders) {
+        const accessories = leader.dataset.traits.split(" ");
         const matches = (hair === "any" || leader.dataset.hair === hair)
-            && traits.every(trait => leader.dataset[trait] === "true");
+            && traits.every(trait => accessories.includes(trait));
 
         leader.classList.toggle("filtered-out", !matches);
         leader.inert = !matches;
         if (matches) ++count;
     }
 
-    result.value = count === 0 ? "No matching leaders" : count + (count === 1 ? " matching leader" : " matching leaders");
+    result.value = count === 0
+        ? "No matching leaders"
+        : count + (count === 1 ? " matching leader" : " matching leaders");
 }
 
 filters.addEventListener("change", update);

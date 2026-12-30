@@ -36,6 +36,7 @@
         style.textContent = "* { transition: none !important }";
         doc.head.append(style);
 
+        check((getComputedStyle(doc.querySelector("figcaption")).display === "none") === overlay, "Caption visibility");
         const cards = [...doc.querySelectorAll(".leader")].map(element => {
             const image = element.querySelector("img");
             const [, hair, codes, name] = image.src.match(/leader-([A-Z]+)_([EGHNT]+)_(\w+)\.webp$/);
@@ -89,10 +90,15 @@
                     const visible = element.getBoundingClientRect().width > 0;
                     check(visible === expected && element.inert !== expected, [name, hair, ...selected].join(" "));
                 }
+                if (count === 2) {
+                    const [first, last] = cards.filter(card => !card.element.inert);
+                    const center = first.element.getBoundingClientRect().left + last.element.getBoundingClientRect().right;
+                    check(Math.abs(center - doc.documentElement.clientWidth) < 1, "Centered pair");
+                }
                 check(count ? parseInt(result.value, 10) === count : result.value === "No matching leaders", "Result count");
             }
         }
-        check(doc.querySelector(".justified-grid-gallery").offsetHeight === 0, "Empty gallery collapsed");
+        check(doc.querySelector(".gallery").offsetHeight === 0, "Empty gallery collapsed");
         doc.querySelector('button[type="reset"]').click();
         await new Promise(resolve => setTimeout(resolve, 10));
         check(doc.getElementById("any").checked && !doc.querySelector("input[type=checkbox]:checked"), "Reset controls");

@@ -40,10 +40,6 @@ a.custom:hover {
     color: lightskyblue;
 }
 
-.container2 {
-    padding: .25em 1em 1em;
-}
-
 .text-center {
     padding: .25em .5em;
     text-align: center;
@@ -275,13 +271,14 @@ input:checked ~ .slider::before {
     color: lightskyblue;
 }
 
-.justified-grid-gallery {
+.gallery {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     max-width: 88rem;
-    margin-inline: auto;
+    margin: .25rem auto 0;
+    padding-inline: 1rem;
 }
 
 .leader {
@@ -290,6 +287,7 @@ input:checked ~ .slider::before {
     justify-content: center;
     box-sizing: border-box;
     width: 25%;
+    margin: 0;
     aspect-ratio: 1;
     padding: .15rem;
     overflow: hidden;
@@ -308,7 +306,7 @@ input:checked ~ .slider::before {
     opacity: 0;
 }
 
-.leader-img {
+.leader img {
     box-sizing: border-box;
     min-width: 0;
     width: 100%;
@@ -317,7 +315,7 @@ input:checked ~ .slider::before {
     border-radius: .4rem;
 }
 
-.overlay {
+figcaption {
     position: absolute;
     bottom: .35rem;
     background: rgba(0, 0, 0, 0.5);
@@ -352,7 +350,7 @@ body:target {
 body:target header,
 body:target footer,
 body:target .results,
-body:target .overlay {
+body:target figcaption {
     display: none;
 }
 
