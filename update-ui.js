@@ -14,11 +14,5 @@ function update() {
     }
 }
 
-function measureScrollbar() {
-    document.body.style.setProperty("--scrollbar-width", (window.innerWidth - document.body.clientWidth) + "px");
-}
-
-measureScrollbar();
-window.addEventListener("hashchange", measureScrollbar);
 filters.addEventListener("change", update);
 update();
