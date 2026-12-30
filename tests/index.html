@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Leader finder regression tests</title>
+<p>Serve the repository over HTTP and open /tests/ to run these checks.</p>
+<pre id="report">Running…</pre>
+<iframe title="Finder under test" width="1280" height="720"></iframe>
+<script>
+    const frame = document.querySelector("iframe");
+    const report = document.querySelector("#report");
+    const traits = ["earrings", "glasses", "hat", "necklace", "tattoo"];
+    const colors = ["any", "black", "blonde", "brown", "gray", "red", "bald"];
+
+    function check(condition, message) {
+        if (!condition) throw new Error(message);
+    }
+
+    async function testPage(url) {
+        const loaded = new Promise(resolve => frame.onload = resolve);
+        frame.src = url;
+        await loaded;
+        const doc = frame.contentDocument;
+        for (let i = 0; i < 200 && !doc.querySelector(".leader"); ++i) {
+            await new Promise(resolve => setTimeout(resolve, 25));
+        }
+        const style = doc.createElement("style");
+        style.textContent = "* { transition: none !important }";
+        doc.head.append(style);
+
+        const cards = [...doc.querySelectorAll(".leader")].map(element => {
+            const image = element.querySelector("img");
+            const [, hair, codes, name] = image.src.match(/leader-([A-Z]+)_([EGHNT]+)_(\w+)\.png$/);
+            check(element.textContent.trim() === name, name + " caption");
+            return { element, image, name, hair: hair.toLowerCase().replace("grey", "gray"), codes };
+        });
+        check(new Set(cards.map(card => card.name)).size === 72 && cards.length === 72, "Expected 72 unique portraits");
+        await Promise.all(cards.map(async ({ image, name }) => {
+            if (!image.complete) await new Promise(resolve => image.onload = image.onerror = resolve);
+            check(image.naturalWidth === 500 && image.naturalHeight === 500, name + " dimensions");
+        }));
+
+        for (const hair of colors) {
+            doc.getElementById(hair).click();
+            for (let mask = 0; mask < 32; ++mask) {
+                const selected = traits.filter((trait, bit) => mask & (1 << bit));
+                for (const trait of traits) {
+                    const input = doc.getElementById(trait);
+                    if (input.checked !== selected.includes(trait)) input.click();
+                }
+                for (const { element, name, hair: color, codes } of cards) {
+                    const expected = (hair === "any" || hair === color) &&
+                        selected.every(trait => codes.includes(trait[0].toUpperCase()));
+                    const visible = element.getBoundingClientRect().width > 0;
+                    check(visible === expected, [name, hair, ...selected].join(" "));
+                }
+            }
+        }
+        report.textContent += "\n" + url + " passed all 224 combinations";
+    }
+
+    (async () => {
+        await testPage("../index.html");
+        await testPage("../overlay.html");
+        report.textContent += "\nPASS";
+    })().catch(error => report.textContent += "\nFAIL " + error.stack);
+</script>
+</html>
